@@ -22,10 +22,14 @@ struct RecipeBuddyApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
+    @Bindable var navigation = NavigationViewModel()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack(path: $navigation.stack) {
+                HomeView()
+            }
         }
         .modelContainer(sharedModelContainer)
     }
