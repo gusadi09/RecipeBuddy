@@ -130,6 +130,9 @@ struct DetailView: View {
                         viewModel.checkFavorite(with: recipe)
                     }
                 }
+                .alert(isPresented: $viewModel.isError) {
+                    Alert(title: Text("Attention"), message: Text(viewModel.errorMessage.orEmpty()))
+                }
             }
         }
     }

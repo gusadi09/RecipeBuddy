@@ -11,7 +11,6 @@ import Foundation
 final class DetailViewModel {
     @ObservationIgnored
     private let recipeRepository: RecipeRepository
-    private let local = RecipeDefaultLocalDataSource()
     
     var favorite: [Recipe] = []
     var isFavorite = false

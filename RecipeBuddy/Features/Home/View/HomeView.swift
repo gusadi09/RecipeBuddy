@@ -12,16 +12,28 @@ struct HomeView: View {
 
     var body: some View {
         ZStack {
-            List {
-                ForEach(viewModel.recipes) { recipe in
-                    RecipeCard(recipe: recipe)
-                        .listRowSeparator(.hidden)
-                        .onTapGesture {
-                            viewModel.selectedRecipe(recipe)
+            Group {
+                if viewModel.recipes.isEmpty {
+                    VStack {
+                        Text("Sorry, we can't find recipe matching your search")
+                            .font(.headline)
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(.gray)
+                    }
+                    .padding()
+                } else {
+                    List {
+                        ForEach(viewModel.recipes) { recipe in
+                            RecipeCard(recipe: recipe)
+                                .listRowSeparator(.hidden)
+                                .onTapGesture {
+                                    viewModel.selectedRecipe(recipe)
+                                }
                         }
+                    }
+                    .listStyle(.plain)
                 }
             }
-            .listStyle(.plain)
             .navigationTitle("Home")
             .searchable(text: $viewModel.searchText, prompt: "Find recipe...")
             .task {
@@ -108,6 +120,17 @@ struct HomeView: View {
                 .listStyle(.plain)
             }
             .presentationDetents([.medium])
+        }
+        .toolbar {
+            NavigationLink {
+                FavoriteView()
+            } label: {
+                Image(systemName: "heart.text.clipboard.fill")
+                    .foregroundStyle(.blue)
+            }
+        }
+        .alert(isPresented: $viewModel.isError) {
+            Alert(title: Text("Attention"), message: Text(viewModel.errorMessage.orEmpty()))
         }
     }
 }

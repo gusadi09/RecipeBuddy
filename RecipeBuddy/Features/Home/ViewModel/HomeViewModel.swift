@@ -98,11 +98,11 @@ final class HomeViewModel {
     }
     
     func selectedFilterColor(from type: FilterType) -> Color {
-        filterType == type ? Color.green : Color.black
+        filterType == type ? Color.blue : Color.black
     }
     
     func selectedSortColor(from type: SortType) -> Color {
-        sortType == type ? Color.green : Color.black
+        sortType == type ? Color.blue : Color.black
     }
     
     func selectedSortBold(from type: SortType) -> Font.Weight {
