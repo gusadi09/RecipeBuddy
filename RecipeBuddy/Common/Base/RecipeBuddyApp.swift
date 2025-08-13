@@ -10,14 +10,12 @@ import SwiftData
 
 @main
 struct RecipeBuddyApp: App {
-    
-    @Bindable var navigation = NavigationViewModel()
-
     var body: some Scene {
         WindowGroup {
-            NavigationStack(path: $navigation.stack) {
+            NavigationStack {
                 HomeView()
             }
+            .preferredColorScheme(.light)
         }
     }
 }

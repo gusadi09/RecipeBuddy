@@ -10,16 +10,16 @@ import SwiftData
 
 @Model
 final class Recipe {
-    var id: String
+    var sid: String
     var title: String
-    var tags: [String]
+    var tags = [String]()
     var minutes: UInt
     var image: URL?
-    @Relationship(deleteRule: .cascade) var ingredients: [Ingridient]
-    var steps: [String]
+    @Relationship(deleteRule: .cascade) var ingredients = [Ingridient]()
+    var steps = [String]()
     
-    init(id: String, title: String, tags: [String], minutes: UInt, image: URL?, ingredients: [Ingridient], steps: [String]) {
-        self.id = id
+    init(sid: String, title: String, tags: [String], minutes: UInt, image: URL?, ingredients: [Ingridient], steps: [String]) {
+        self.sid = sid
         self.title = title
         self.tags = tags
         self.minutes = minutes

@@ -8,30 +8,30 @@
 import SwiftData
 
 final class RecipeDefaultLocalDataSource: RecipeLocalDataSource {
-    private let context: ModelContext
+    private let context: AppModelContainer
     
-    init(context: ModelContext = AppModelContainer.context) {
+    init(context: AppModelContainer = AppModelContainer.shared) {
         self.context = context
     }
     
     @MainActor
     func getAllFavoriteRecipes() async throws -> [Recipe] {
-        let data = try context.fetch(FetchDescriptor<Recipe>())
+        let data = try context.modelContainer.mainContext.fetch(FetchDescriptor<Recipe>())
         
         return data
     }
     
     @MainActor
     func saveFavoriteRecipe(_ recipe: Recipe) async throws {
-        context.insert(recipe)
+        context.modelContainer.mainContext.insert(recipe)
         
-        try context.save()
+        try context.modelContainer.mainContext.save()
     }
     
     @MainActor
     func removeFavoriteRecipe(_ recipe: Recipe) async throws {
-        context.delete(recipe)
+        context.modelContainer.mainContext.delete(recipe)
         
-        try context.save()
+        try context.modelContainer.mainContext.save()
     }
 }

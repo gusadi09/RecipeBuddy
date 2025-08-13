@@ -9,7 +9,11 @@ import Foundation
 
 typealias RecipeResponse = [RecipeData]
 
-struct RecipeData: Codable, Identifiable {
+struct RecipeData: Codable, Identifiable, Hashable {
+    static func == (lhs: RecipeData, rhs: RecipeData) -> Bool {
+        lhs.id.orEmpty() == rhs.id.orEmpty()
+    }
+    
     let id: String?
     let title: String?
     let tags: [String]
@@ -29,7 +33,7 @@ struct RecipeData: Codable, Identifiable {
     }
 }
 
-struct IngridientData: Codable {
+struct IngridientData: Codable, Hashable {
     let name: String?
     let quantity: String?
     

@@ -20,6 +20,7 @@ final class HomeViewModel {
     @ObservationIgnored
     private let searchTextSubject = PassthroughSubject<String, Never>()
     
+    var selectedRecipe: RecipeData?
     var recipes: RecipeResponse = []
     var errorMessage: String?
     var isError: Bool = false
@@ -110,5 +111,9 @@ final class HomeViewModel {
     
     func selectedFilterBold(from type: FilterType) -> Font.Weight {
         filterType == type ? .bold : .regular
+    }
+    
+    func selectedRecipe(_ recipe: RecipeData) {
+        selectedRecipe = recipe
     }
 }

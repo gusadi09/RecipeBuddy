@@ -7,8 +7,10 @@
 
 import SwiftData
 
-enum AppModelContainer {
-    private static var modelContainer: ModelContainer = {
+final class AppModelContainer {
+    static let shared = AppModelContainer()
+    
+    var modelContainer: ModelContainer = {
         let schema = Schema([
             Recipe.self,
             Ingridient.self
@@ -22,7 +24,7 @@ enum AppModelContainer {
         }
     }()
     
-    private static var mockModelContainer: ModelContainer = {
+    var mockModelContainer: ModelContainer = {
         let schema = Schema([
             Recipe.self,
             Ingridient.self
@@ -34,13 +36,5 @@ enum AppModelContainer {
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
-    }()
-    
-    static let context: ModelContext = {
-        return ModelContext(modelContainer)
-    }()
-    
-    static let mockContext: ModelContext = {
-        return ModelContext(mockModelContainer)
     }()
 }

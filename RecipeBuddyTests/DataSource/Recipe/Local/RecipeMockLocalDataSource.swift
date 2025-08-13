@@ -11,30 +11,30 @@ import SwiftData
 
 final class RecipeMockLocalDataSource: RecipeLocalDataSource {
     
-    private let context: ModelContext
+    private let context: AppModelContainer
     
-    init(context: ModelContext = AppModelContainer.mockContext) {
+    init(context: AppModelContainer = AppModelContainer.shared) {
         self.context = context
     }
     
     @MainActor
     func getAllFavoriteRecipes() async throws -> [RecipeBuddy.Recipe] {
-        let data = try context.fetch(FetchDescriptor<Recipe>())
+        let data = try context.mockModelContainer.mainContext.fetch(FetchDescriptor<Recipe>())
         
         return data
     }
     
     @MainActor
     func saveFavoriteRecipe(_ recipe: RecipeBuddy.Recipe) async throws {
-        context.insert(recipe)
+        context.mockModelContainer.mainContext.insert(recipe)
         
-        try context.save()
+        try context.mockModelContainer.mainContext.save()
     }
     
     @MainActor
     func removeFavoriteRecipe(_ recipe: RecipeBuddy.Recipe) async throws {
-        context.delete(recipe)
+        context.mockModelContainer.mainContext.delete(recipe)
         
-        try context.save()
+        try context.mockModelContainer.mainContext.save()
     }
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    @Bindable var viewModel = HomeViewModel()
+    @State var viewModel = HomeViewModel()
 
     var body: some View {
         ZStack {
@@ -16,6 +16,9 @@ struct HomeView: View {
                 ForEach(viewModel.recipes) { recipe in
                     RecipeCard(recipe: recipe)
                         .listRowSeparator(.hidden)
+                        .onTapGesture {
+                            viewModel.selectedRecipe(recipe)
+                        }
                 }
             }
             .listStyle(.plain)
@@ -26,6 +29,9 @@ struct HomeView: View {
             }
             .onChange(of: viewModel.searchText) { _, newVal in
                 viewModel.search()
+            }
+            .navigationDestination(item: $viewModel.selectedRecipe) {
+                DetailView(recipe: $0)
             }
             
             VStack {

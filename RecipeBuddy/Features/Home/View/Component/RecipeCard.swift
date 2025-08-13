@@ -21,7 +21,7 @@ struct RecipeCard: View {
                 case .success(let image):
                     image
                         .resizable()
-                case .failure(let error):
+                case .failure:
                     Image(systemName: "exclamationmark.circle")
                         .scaledToFit()
                 @unknown default:
