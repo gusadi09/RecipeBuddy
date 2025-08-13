@@ -9,7 +9,7 @@ import Foundation
 
 typealias RecipeResponse = [RecipeData]
 
-struct RecipeData: Codable {
+struct RecipeData: Codable, Identifiable {
     let id: String?
     let title: String?
     let tags: [String]

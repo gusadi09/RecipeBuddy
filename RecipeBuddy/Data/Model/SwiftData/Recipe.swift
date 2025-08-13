@@ -14,11 +14,11 @@ final class Recipe {
     var title: String
     var tags: [String]
     var minutes: UInt
-    var image: URL
+    var image: URL?
     @Relationship(deleteRule: .cascade) var ingredients: [Ingridient]
     var steps: [String]
     
-    init(id: String, title: String, tags: [String], minutes: UInt, image: URL, ingredients: [Ingridient], steps: [String]) {
+    init(id: String, title: String, tags: [String], minutes: UInt, image: URL?, ingredients: [Ingridient], steps: [String]) {
         self.id = id
         self.title = title
         self.tags = tags
